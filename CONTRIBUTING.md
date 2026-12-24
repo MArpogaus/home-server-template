@@ -27,8 +27,10 @@ The branch flow, the hooks, the releases and the house style are in
   for SELinux on each start, and nothing else does. A host path such as
   `/var/log/journal` or `/dev/log` carries neither: relabelling it breaks the
   service that owns it.
-- Pin each image to a tag. `AutoUpdate=registry` follows the tag, and Renovate
-  moves it.
+- Give an image a tag that its publisher moves, such as `postgres:18-alpine`,
+  or an exact tag with its digest (`name:1.2.3@sha256:...`).
+  `AutoUpdate=registry` follows the first kind. The second kind changes only
+  with a commit, and Renovate proposes it.
 - Every container gets a ceiling in `<name>_service_memory_defaults`. If the
   entrypoint runs as root and switches user or fixes ownership, add
   `AddCapability=SETUID SETGID` (`CHOWN`, ...) to that container. Try without
@@ -43,7 +45,6 @@ The branch flow, the hooks, the releases and the house style are in
 
 ## Checks in this repository
 
-- Hooks: the basics, ansible-lint and commitizen.
 - Ansible variables are `<role>_*`.
 - Renovate updates the container image tags in the role defaults, through the
   preset that `.github/renovate.json` extends.
