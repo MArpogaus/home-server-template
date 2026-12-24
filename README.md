@@ -130,12 +130,12 @@ The role creates its data directories, then imports `quadlet_service` from
 - packs `quadlets/`, its own `container.d/` drop-ins and the extra files into
   one reproducible archive. It renders each `.j2` file without the suffix and
   copies the other files. It adds a `Memory=` drop-in per container and a
-  `CPUQuota=` drop-in per CPU quota. A container whose image carries a digest
-  gets no auto-update. Its own drop-ins put every container into
+  `CPUQuota=` drop-in per CPU quota. Its own drop-ins put every container into
   `<name>.pod` and set the restart policy, `AutoUpdate=registry`,
   `DropCapability=ALL`, `NoNewPrivileges=true`, `PidsLimit=512` and
   `LogDriver=passthrough`. A file of the same name in the service's
-  `container.d/` replaces one of them, except `pod.conf`.
+  `container.d/` replaces one of them, except `pod.conf`. A container whose
+  image carries a digest gets no auto-update.
 - compares the archive with the one it last unpacked on the host. When they
   differ, it deletes `~/.config/containers/systemd/` of the service user,
   unpacks the archive there, reloads the user manager and restarts
@@ -169,6 +169,8 @@ a repository", says how they reach the host.
 | `monitoring/alloy-drop.txt` | One RE2 regex per line; Alloy drops a line of this service that matches |
 | `monitoring/alloy-redact.txt` | One RE2 regex per line; its capture groups become `<redacted>` in every line |
 
+- `home-server-monitoring/CONTRIBUTING.md` has the rules for a log rule and a
+  dashboard.
 - The files are not templates. In the Alloy files, `#` lines and blank lines
   do not count.
 - A service's own alert name starts with its service name. The generic alerts
