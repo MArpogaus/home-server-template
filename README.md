@@ -130,7 +130,8 @@ The role creates its data directories, then imports `quadlet_service` from
 - packs `quadlets/`, its own `container.d/` drop-ins and the extra files into
   one reproducible archive. It renders each `.j2` file without the suffix and
   copies the other files. It adds a `Memory=` drop-in per container and a
-  `CPUQuota=` drop-in per CPU quota. Its own drop-ins put every container into
+  `CPUQuota=` drop-in per CPU quota. A container whose image carries a digest
+  gets no auto-update. Its own drop-ins put every container into
   `<name>.pod` and set the restart policy, `AutoUpdate=registry`,
   `DropCapability=ALL`, `NoNewPrivileges=true`, `PidsLimit=512` and
   `LogDriver=passthrough`. A file of the same name in the service's
